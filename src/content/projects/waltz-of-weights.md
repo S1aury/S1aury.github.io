@@ -19,13 +19,25 @@ platform: "Unity prototype"
 videoTitle: "Remote interaction and moving boxes · 9 seconds"
 ---
 
-## Problem
+## Gameplay overview
+
+<div class="case-brief">
+
+<figure><a href="../../images/waltz-of-weights/level-1.webp"><img src="../../images/waltz-of-weights/level-1.webp" alt="A floating puzzle level with colored blocks, gates, and pressure plates." loading="lazy"/></a><figcaption>Colored blocks and plates share the three-weight rule.</figcaption></figure>
+
+<p>Control two characters with the keyboard and mouse. Stay separate for remote interaction, or possess the main body to become heavy, push heavy objects and jump, temporarily giving up remote control.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+### Problem
 
 For the jam theme “Dance with the World,” I wanted one player to coordinate two characters with complementary abilities. We had three people and three days.
 
-## Decision
-
-
+### Decision
 
 I connected the two characters through **three weight states** and possession. The keyboard controls the main character; the mouse controls a separate lightweight character.
 
@@ -33,9 +45,24 @@ I connected the two characters through **three weight states** and possession. T
 
 **The choice is reach versus strength:** stay separate to operate a distant light object, or possess the body to move a heavy obstacle and jump. This rule diagram explains abilities, not a demonstrated full level solution.
 
-## Implementation evidence
+</div>
+</details>
 
-**I defined** gameplay logic and puzzle structure, built the maps, and worked with two programmers on the prototype. The player chooses which character, weight and interaction to use.
+## One example
+
+<div class="case-brief">
+
+<figure><a href="../../images/waltz-of-weights/level-2.webp"><img src="../../images/waltz-of-weights/level-2.webp" alt="Waltz of Weights Three weight states and possession" loading="lazy"/></a><figcaption>The same level appears in the expanded possession demonstration.</figcaption></figure>
+
+<p>A distant blue plate can be operated by the separate mouse character. Possession instead gives the body strength and jumping; the player trades remote reach for physical ability. This describes the rule, not a complete recorded solution.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+### Implementation evidence
 
 Keyboard: move; **F** pushes a box; **R** restarts. Mouse: hold a blue plate, or select a blue box and drag its arrows.
 
@@ -52,10 +79,32 @@ Keyboard: move; **F** pushes a box; **R** restarts. Mouse: hold a blue plate, or
 <figcaption>An additional level with raised paths and objects at different heights.</figcaption>
 </figure>
 
-## Results & reflection
+</div>
+</details>
+
+## My contribution
+
+<div class="case-brief">
+
+<figure><a href="../../images/waltz-of-weights/level-3.webp"><img src="../../images/waltz-of-weights/level-3.webp" alt="A pink floating level with raised paths and red, yellow, and blue puzzle objects." loading="lazy"/></a><figcaption>A puzzle map I built around the shared weight rule.</figcaption></figure>
+
+<p>I defined the three-weight and possession rules, designed the puzzle structure and built the maps. I worked with two programmers to deliver a playable prototype within three days.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+**I defined** gameplay logic and puzzle structure, built the maps, and worked with two programmers on the prototype. The player chooses which character, weight and interaction to use.
+
+### Results & reflection
 
 <span class="status accent">Playable jam prototype</span>
 
 The team delivered a playable puzzle game in three days. Focusing on one shared rule gave the interactions and level puzzles a common foundation.
 
 <details><summary>Evidence still to add</summary><p>The itch.io URL, a specific map revision and recorded playtest findings. The coordination experience is a design intent, not a measured outcome.</p></details>
+
+</div>
+</details>

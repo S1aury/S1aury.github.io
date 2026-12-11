@@ -22,23 +22,50 @@ platform: "Download on itch.io"
 videoTitle: "Expression matching · 3 seconds"
 ---
 
-## Problem
+## Gameplay overview
+
+<div class="case-brief">
+
+<figure><a href="../../images/humanize/dinner.webp"><img src="../../images/humanize/dinner.webp" alt="A dinner scene with facial-expression controls and the disguised character's face." loading="lazy"/></a><figcaption>A dinner scene using the three facial controls.</figcaption></figure>
+
+<p>Pretend to be human in social situations by adjusting three facial features independently. Match the requested expression under time and energy pressure; imperfect combinations are part of the intended humor.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+### Problem
 
 A 48-hour jam needed an idea that was recognizable, expressive and small enough to finish. I proposed pretending to be human by controlling facial expressions.
 
 I worked as Game Designer in a team of approximately 6–7 people; I do not claim sole design ownership.
 
-## Decision
-
-
+### Decision
 
 I made three facial features independently controllable. A scene gives the social context; timing and energy constraints add pressure to choosing a face.
 
 The intended humor comes from trying to respond appropriately while awkward combinations emerge.
 
-## Controls & feedback
+</div>
+</details>
 
-**I designed** the core idea, interactions, objective, expression rules, timing and energy constraints, UI/UX and audio experience requirements. Programming, art and sound asset production were team contributions.
+## One example
+
+<div class="case-brief">
+
+<figure><a href="../../images/humanize/expression-test.webp"><img src="../../images/humanize/expression-test.webp" alt="An expression test: a character holds up an angry face while three facial-feature controls appear on the right." loading="lazy"/></a><figcaption>Read the requested face, then combine the three controls.</figcaption></figure>
+
+<p>When a character requests an angry expression, adjust the three facial controls instead of selecting a complete preset face. Some matching errors are allowed, but a face turning purple causes immediate failure.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+### Controls & feedback
 
 The rules allow some imperfect matches; a face turning purple triggers immediate failure. The supplied footage shows the controls and face feedback in play.
 
@@ -52,7 +79,24 @@ Time and energy constrain expression choices. Exact HUD indicator mapping is not
 
 <figure><video controls playsinline preload="none" poster="../../images/humanize/dinner.webp" aria-label="Dinner scene and purple-face feedback"><source src="../../videos/humanize/demo-2.mp4" type="video/mp4" /><a href="../../videos/humanize/demo-2.mp4">Watch dinner scene</a></video><figcaption>Dinner scene & purple-face feedback · 9 seconds. A different context using the same facial controls.</figcaption></figure>
 
-## Results & reflection
+</div>
+</details>
+
+## My contribution
+
+<div class="case-brief">
+
+<p>I proposed the core idea and designed facial interaction, objectives, timing, energy and feedback rules, along with UI/UX and audio-experience requirements. Programming, art and sound production were shared team work.</p>
+
+</div>
+
+<details class="case-details">
+<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
+<div class="case-detail-body">
+
+**I designed** the core idea, interactions, objective, expression rules, timing and energy constraints, UI/UX and audio experience requirements. Programming, art and sound asset production were team contributions.
+
+### Results & reflection
 
 <span class="status accent">Released jam game</span>
 
@@ -61,3 +105,6 @@ The team completed a releasable game in 48 hours. We tested during development, 
 Keeping one main mechanic supported a short, accessible experience. Humor and expressive experimentation remain design intentions; no measured audience response is claimed.
 
 <details><summary>Evidence still to add</summary><p>The calendar date, complete role credits and specific test observations.</p></details>
+
+</div>
+</details>
