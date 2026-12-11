@@ -64,8 +64,10 @@ for (const slug of [
     path.join(root, "projects", slug, "index.html"),
     "utf8",
   );
-  if ((html.match(/<h2\b/g) || []).length < 4)
-    failures.push(`${slug}: fewer than four case study sections`);
+  if ((html.match(/<h2\b/g) || []).length !== 3)
+    failures.push(`${slug}: expected three case study summary sections`);
+  if ((html.match(/<details class="case-details">/g) || []).length !== 3)
+    failures.push(`${slug}: expected three initially collapsed detail sections`);
 }
 if (failures.length) {
   console.error(failures.join("\n"));

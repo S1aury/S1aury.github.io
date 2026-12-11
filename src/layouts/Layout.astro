@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 interface Props { title?: string; description?: string }
 const { title = `${profile.name} — ${profile.title}`, description = profile.intro } = Astro.props;
 const home = Astro.url.pathname.replace(import.meta.env.BASE_URL, '') === '';
-const nav = [['work','Work'],['internship','Internship'],['process','Design in Practice'],['contact','About / Contact']];
+const nav = [['internship','Internship'],['work','Work'],['process','Design in Practice'],['contact','About / Contact']];
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -26,12 +26,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <a class="wordmark" href={local()} aria-label="Beiming Xu home">BX<span>.</span></a>
     <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">{nav.map(([id,label]) => <a href={`${local()}#${id}`}>{label}</a>)}</nav></details>
     <nav class="desktop-nav" aria-label="Main navigation">{nav.map(([id,label]) => <a href={`${local()}#${id}`} data-section={home ? id : undefined}>{label}</a>)}</nav>
-    <span class="header-note">SYSTEMS / GAME DIRECTION / LEVELS</span>
+    <div class="header-tools"><span class="header-note">SYSTEMS / GAME DIRECTION / LEVELS</span><div class="language-switch" data-language-switch role="group" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button></div></div>
   </header>
   <main id="main"><slot /></main>
   <footer class="site-footer"><a href={local()}>Beiming Xu</a><span>{profile.title}</span><a href="#main">Back to top ↑</a></footer>
   <dialog class="image-dialog" aria-label="Enlarged gameplay image"><button type="button" autofocus>Close ×</button><img alt=""/></dialog>
   <script>
+    import { initLanguage } from '../lib/language';
     const dialog = document.querySelector<HTMLDialogElement>('.image-dialog');
     const enlarged = dialog?.querySelector('img');
     let imageTrigger: HTMLAnchorElement | undefined;
@@ -53,6 +54,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     dialog?.addEventListener('close', () => imageTrigger?.focus());
     document.querySelectorAll('video').forEach(video => video.addEventListener('play', () => {
       document.querySelectorAll('video').forEach(other => { if(other !== video) other.pause(); });
+    }));
+    document.querySelectorAll<HTMLDetailsElement>('.case-details').forEach(details => details.addEventListener('toggle', () => {
+      if (!details.open) details.querySelectorAll('video').forEach(video => video.pause());
     }));
     const caseLinks = document.querySelectorAll<HTMLAnchorElement>('[data-case-section]');
     if(caseLinks.length && 'IntersectionObserver' in window) {
@@ -83,6 +87,18 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       document.querySelectorAll('main section[id]').forEach(el => navObserver.observe(el));
     }
     document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.querySelector('.mobile-menu')?.removeAttribute('open')));
+    // Existing deep links may point inside a collapsed case section.
+    const revealFragment = () => {
+      let target: HTMLElement | null = null;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+      if (!target) return;
+      let ancestor = target.parentElement;
+      while (ancestor) { if (ancestor instanceof HTMLDetailsElement) ancestor.open = true; ancestor = ancestor.parentElement; }
+      requestAnimationFrame(() => target?.scrollIntoView({behavior:'instant'}));
+    };
+    window.addEventListener('hashchange', revealFragment);
+    if (location.hash) revealFragment();
+    initLanguage();
   </script>
 </body>
 </html>
